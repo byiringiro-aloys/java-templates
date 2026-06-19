@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Store — Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<div class="auth-layout">
+
+    <!-- ── Left branding panel ──────────────────────────────────────── -->
+    <div class="auth-brand">
+        <div class="brand-logo">
+            <div class="logo-icon">🏪</div>
+            <div class="logo-name">AURA<span>STORE</span></div>
+        </div>
+        <div class="brand-tagline">
+            Smart inventory<br>management for<br><em>modern stores</em>
+        </div>
+        <div class="brand-features">
+            <div class="brand-feature"><div class="bf-icon">📦</div>Real-time stock tracking</div>
+            <div class="brand-feature"><div class="bf-icon">💰</div>Sales &amp; revenue dashboard</div>
+            <div class="brand-feature"><div class="bf-icon">🔔</div>Automated low-stock alerts</div>
+            <div class="brand-feature"><div class="bf-icon">📊</div>Detailed reporting</div>
+        </div>
+    </div>
+
+    <!-- ── Right form panel ─────────────────────────────────────────── -->
+    <div class="auth-panel">
+        <div class="auth-box">
+            <h1 class="auth-box-title">Welcome back</h1>
+            <p class="auth-box-sub">Sign in to your store dashboard</p>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="showTab('login')">Sign In</button>
+                <button class="auth-tab" onclick="showTab('register')">Register</button>
+            </div>
+
+            <!-- LOGIN -->
+            <form class="auth-form" id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input class="form-control" type="text" id="login-username" required placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input class="form-control" type="password" id="login-password" required placeholder="Enter your password">
+                </div>
+                <div class="auth-error" id="login-error"></div>
+                <button type="submit" class="btn-auth" id="login-btn">Sign In →</button>
+            </form>
+
+            <!-- REGISTER -->
+            <form class="auth-form hidden" id="register-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input class="form-control" type="text" id="reg-username" required placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input class="form-control" type="email" id="reg-email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input class="form-control" type="password" id="reg-password" required placeholder="At least 6 characters" minlength="6">
+                </div>
+                <div class="auth-error" id="register-error"></div>
+                <button type="submit" class="btn-auth" id="register-btn">Create Account →</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<div id="toast-container"></div>
+<script src="js/auth.js"></script>
+</body>
+</html>

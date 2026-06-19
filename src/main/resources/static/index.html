@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Store — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- ════════════════════════════════════════════════════════════════
+         SIDEBAR
+    ════════════════════════════════════════════════════════════════ -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">🏪</div>
+            <div>
+                <div class="logo-text">AURA<span>STORE</span></div>
+                <div class="logo-version">Inventory System</div>
+            </div>
+        </div>
+ser
+        <div class="sidebar-user" id="sidebar-user">
+            <div class="user-avatar" id="user-avatar">?</div>
+            <div class="user-details">
+                <div class="user-name" id="user-name">Loading…</div>
+                <div class="user-role" id="user-role"></div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Main</div>
+
+            <button class="nav-item active" data-page="overview" onclick="navigate('overview')">
+                <span class="nav-icon">⊞</span>
+                Overview
+            </button>
+            <button class="nav-item" data-page="inventory" onclick="navigate('inventory')">
+                <span class="nav-icon">📦</span>
+                Inventory
+                <span class="nav-badge amber" id="badge-low" style="display:none">0</span>
+            </button>
+            <button class="nav-item" data-page="sales" onclick="navigate('sales')">
+                <span class="nav-icon">💰</span>
+                Sales
+            </button>
+
+            <div class="nav-section-label" style="margin-top:1rem">Alerts</div>
+
+            <button class="nav-item" data-page="alerts" onclick="navigate('alerts')">
+                <span class="nav-icon">🔔</span>
+                Stock Alerts
+                <span class="nav-badge" id="badge-alerts" style="display:none">0</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout-sidebar" onclick="logout()">
+                <span>↩</span> Sign Out
+            </button>
+        </div>
+    </aside>
+
+    <!-- Mobile overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         MAIN CONTENT
+    ════════════════════════════════════════════════════════════════ -->
+    <div class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+            <div class="topbar-title">
+                <h2 id="topbar-title">Overview</h2>
+                <p id="topbar-sub">Welcome back</p>
+            </div>
+            <div class="topbar-actions">
+                <button id="topbar-add-btn" class="btn btn-primary" style="display:none" onclick="openProductModal()">
+                    + Add Product
+                </button>
+            </div>
+        </header>
+
+        <!-- ── PAGE: OVERVIEW ─────────────────────────────────────── -->
+        <div class="page active" id="page-overview">
+
+            <div class="stats-grid">
+                <div class="stat-card indigo">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="ov-total-products">—</div>
+                        <div class="stat-label">Total Products</div>
+                    </div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon">💵</div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="ov-today-rev">—</div>
+                        <div class="stat-label">Today's Revenue</div>
+                    </div>
+                </div>
+                <div class="stat-card amber">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="ov-low-stock">—</div>
+                        <div class="stat-label">Low Stock Items</div>
+                    </div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-icon">🚫</div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="ov-out-stock">—</div>
+                        <div class="stat-label">Out of Stock</div>
+                    </div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-icon">🧾</div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="ov-total-sales">—</div>
+                        <div class="stat-label">Total Sales</div>
+                    </div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="ov-week-rev">—</div>
+                        <div class="stat-label">This Week's Revenue</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overview-grid">
+                <!-- Recent sales -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Recent Sales</div>
+                        </div>
+                        <button class="btn btn-ghost btn-sm" onclick="navigate('sales')">View All →</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>#</th><th>Customer</th><th>Items</th><th>Total</th></tr></thead>
+                            <tbody id="ov-recent-sales">
+                                <tr><td colspan="4" class="table-empty">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Critical stock -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Critical Stock</div>
+                        </div>
+                        <button class="btn btn-ghost btn-sm" onclick="navigate('alerts')">View All →</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>Product</th><th>Stock</th><th>Status</th></tr></thead>
+                            <tbody id="ov-critical-stock">
+                                <tr><td colspan="3" class="table-empty">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── PAGE: INVENTORY ────────────────────────────────────── -->
+        <div class="page" id="page-inventory">
+
+            <div class="stats-grid">
+                <div class="stat-card indigo">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="inv-total">—</div>
+                        <div class="stat-label">Total Products</div>
+                    </div>
+                </div>
+                <div class="stat-card amber">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="inv-low">—</div>
+                        <div class="stat-label">Low Stock</div>
+                    </div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-icon">🚫</div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="inv-out">—</div>
+                        <div class="stat-label">Out of Stock</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-head">
+                <div>
+                    <h3>Product Catalogue</h3>
+                    <p>All products in your store</p>
+                </div>
+                <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+                    <div class="filter-bar" style="margin:0;gap:.5rem">
+                        <input class="filter-input" id="search-input" type="text" placeholder="Search products…" oninput="applyFilters()">
+                        <select class="filter-select" id="category-filter" onchange="applyFilters()">
+                            <option value="">All Categories</option>
+                        </select>
+                        <select class="filter-select" id="stock-filter" onchange="applyFilters()">
+                            <option value="">All Stock</option>
+                            <option value="IN_STOCK">In Stock</option>
+                            <option value="LOW_STOCK">Low Stock</option>
+                            <option value="OUT_OF_STOCK">Out of Stock</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <div class="loader-wrap"><div class="spinner"></div>Loading products…</div>
+            </div>
+        </div>
+
+        <!-- ── PAGE: SALES ────────────────────────────────────────── -->
+        <div class="page" id="page-sales">
+
+            <div class="stats-grid">
+                <div class="stat-card green">
+                    <div class="stat-icon">💵</div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="sal-today">—</div>
+                        <div class="stat-label">Today's Revenue</div>
+                    </div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="sal-week">—</div>
+                        <div class="stat-label">This Week</div>
+                    </div>
+                </div>
+                <div class="stat-card indigo">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="sal-total-rev">—</div>
+                        <div class="stat-label">All-Time Revenue</div>
+                    </div>
+                </div>
+                <div class="stat-card amber">
+                    <div class="stat-icon">🧾</div>
+                    <div class="stat-body">
+                        <div class="stat-value" id="sal-count">—</div>
+                        <div class="stat-label">Total Sales</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick sell -->
+            <div class="section-head">
+                <div><h3>Quick Sell</h3><p>Select a product to record a sale instantly</p></div>
+                <div class="filter-bar" style="margin:0;gap:.5rem">
+                    <input class="filter-input" id="sell-search" type="text" placeholder="Search…" oninput="filterSellGrid()" style="min-width:160px">
+                </div>
+            </div>
+            <div class="product-grid" id="sell-grid" style="margin-bottom:2.5rem">
+                <div class="loader-wrap"><div class="spinner"></div>Loading…</div>
+            </div>
+
+            <!-- History -->
+            <div class="section-head">
+                <div><h3>Sales History</h3></div>
+                <div class="date-range">
+                    <input class="date-input" type="date" id="date-from" onchange="filterHistory()">
+                    <span class="date-sep">→</span>
+                    <input class="date-input" type="date" id="date-to" onchange="filterHistory()">
+                    <button class="btn btn-ghost btn-sm" onclick="clearDates()">Clear</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th><th>Date &amp; Time</th><th>Customer</th>
+                                <th>Items</th><th>Total</th><th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="sales-tbody">
+                            <tr><td colspan="6" class="table-empty">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── PAGE: ALERTS ───────────────────────────────────────── -->
+        <div class="page" id="page-alerts">
+
+            <div class="section-head" style="margin-bottom:1.5rem">
+                <div><h3>Out of Stock</h3><p>Products that need immediate restocking</p></div>
+            </div>
+            <div class="card" style="margin-bottom:2rem">
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Status</th><th></th></tr></thead>
+                        <tbody id="alert-out-tbody">
+                            <tr><td colspan="5" class="table-empty">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-head" style="margin-bottom:1.5rem">
+                <div><h3>Low Stock</h3><p>Products running low — restock soon</p></div>
+            </div>
+            <div class="card">
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Product</th><th>Category</th><th>Stock</th><th>Threshold</th><th>Price</th><th></th></tr></thead>
+                        <tbody id="alert-low-tbody">
+                            <tr><td colspan="6" class="table-empty">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /main-content -->
+</div><!-- /app-layout -->
+
+<!-- ════════════════════════════════════════════════════════════════
+     PRODUCT MODAL
+════════════════════════════════════════════════════════════════ -->
+<div class="modal" id="product-modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modal-title">Add Product</h3>
+            <button class="modal-close" onclick="closeModal('product-modal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <form id="product-form">
+                <input type="hidden" id="product-id">
+                <div class="form-group">
+                    <label class="form-label">Product Name *</label>
+                    <input class="form-control" type="text" id="name" required placeholder="e.g. MacBook Pro M3">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" id="description" placeholder="Optional description…"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Price ($) *</label>
+                        <input class="form-control" type="number" id="price" step="0.01" min="0.01" required placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Quantity *</label>
+                        <input class="form-control" type="number" id="stock" min="0" required placeholder="0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Low Stock Alert ≤</label>
+                        <input class="form-control" type="number" id="lowStockThreshold" min="1" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select class="form-control" id="categoryId">
+                            <option value="">— None —</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('product-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SELL MODAL
+════════════════════════════════════════════════════════════════ -->
+<div class="modal" id="sell-modal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>Record Sale</h3>
+            <button class="modal-close" onclick="closeModal('sell-modal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <form id="sell-form">
+                <input type="hidden" id="sell-product-id">
+                <div class="sell-product-banner" id="sell-banner"></div>
+                <div class="form-group">
+                    <label class="form-label">Customer Name</label>
+                    <input class="form-control" type="text" id="sell-customer" placeholder="Walk-in customer (optional)">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Quantity *</label>
+                    <input class="form-control" type="number" id="sell-qty" min="1" value="1" required>
+                </div>
+                <div class="sell-total-bar">
+                    <span>Total amount</span>
+                    <span class="total-amount" id="sell-total">$0.00</span>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('sell-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-success">✓ Confirm Sale</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SALE DETAIL MODAL
+════════════════════════════════════════════════════════════════ -->
+<div class="modal" id="detail-modal">
+    <div class="modal-box wide">
+        <div class="modal-header">
+            <h3 id="detail-title">Sale Detail</h3>
+            <button class="modal-close" onclick="closeModal('detail-modal')">✕</button>
+        </div>
+        <div class="modal-body" id="detail-body"></div>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
